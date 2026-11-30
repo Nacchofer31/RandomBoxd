@@ -17,8 +17,8 @@ android {
 
     defaultConfig {
         applicationId = "com.nacchofer31.randomboxd"
-        versionName = "1.7.0"
-        versionCode = 23
+        versionName = "1.7.1"
+        versionCode = 24
         minSdk =
             libs.versions.android.minSdk
                 .get()
