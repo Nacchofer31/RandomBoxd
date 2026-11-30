@@ -32,8 +32,13 @@ RandomBoxd is a **Compose Multiplatform** project designed to fetch a random mov
 - 🏷️ Stores and displays previously entered UserNames locally via **Room**, shown as tappable tags for quick reuse or deletion.
 - ∩∪ **Intersection & Union** → Combine multiple users' watchlists and pick a random movie either from their **shared movies** (Intersection) or from the **merged pool** (Union).
 - 🎭 **Genre Filters** → Narrow results to one or more genres at once. Works in both single-user and multi-user modes.
+- 🔎 **User List Autocomplete** → Type `username/` to browse that user's custom lists and pick the source of your next random movie from the results.
 - 🕘 **Pick History** → Every pick is saved locally, so you can review past rolls, filter by favorites, and clear the list anytime.
+- 🔄 **Reroll** → Get another random pick instantly from the already-fetched pool, with no extra network requests.
+- 🧭 **Discover Popular Lists** → Browse trending Letterboxd lists from the chip row and use any of them as the source for your next pick.
+- 🏆 **Tournament Mode** → Turn your results into a knockout bracket of 2 to 32 films and pick the winner of every head-to-head match until one film is crowned champion — it then lands on your main screen as the current pick.
 - 📤 **Share as Image** → Turn any pick into a branded share card with the poster, title and year, ready to post on social media. Available from the pick screen and the history screen.
+- 🎓 **Guided Onboarding** → New users get a 7-page walkthrough covering search, multi-user modes, genre filters, history and tournaments.
 
 ## 🧙‍♂️ Watch the Magic
 
@@ -80,6 +85,7 @@ RandomBoxd is built with **full localization support**, allowing the app to be t
 - 🏳️ Uses Kotlin Multiplatform's localization tools for seamless translations.
 - 📝 Supports dynamic text updates based on user preferences.
 - 🌐 Easily adaptable for different regions and languages.
+- 🗺️ Ships with **13 languages** out of the box: English, Español, Català, Galego, Deutsch, Français, Italiano, Português, Русский, العربية, हिन्दी, 日本語 and 简体中文.
 
 
 ## ✅ Testing
@@ -106,10 +112,23 @@ RandomBoxd's **codebase** is **tested** with:
 
 ## 🔍 Search user lists & Deeplinking
 
+Type `username/` after a valid user and RandomBoxd will load that user's custom lists as you type, letting you autocomplete the source for your next pick.
+
 <p align="center">
   <img src="screenshots/search-user-list-1.png" width="200" />
   <img src="screenshots/search-user-list-2.png" width="200" />
 </p>
+
+## 🧭 Discover Popular Lists
+
+Not sure where to start? Tap the **Discover** chip at the left of the user tags row to browse **trending Letterboxd lists**.
+
+- **Scroll the dropdown** → swipe through the popular lists to load more pages.
+- **Pick one** → tapping a list fills the search field with `username/list-slug`, so your next random movie comes straight from it.
+
+## 🔄 Reroll
+
+Don't like the pick? Hit **Reroll** and RandomBoxd shuffles through the **already-fetched results** instantly — no new network request, no waiting. Every roll is also saved to your history.
 
 ## 🔗 Intersection & Union of Users' Watchlists
 RandomBoxd allows you to combine multiple users' **watchlists** by holding the `Submit` button or selecting multiple user tags.  
@@ -146,6 +165,17 @@ The card includes the poster, title, year and the RandomBoxd branding with a Goo
 - **From the history screen** → tap the **Share** icon below the favorite button on any pick.
 
 A preview lets you review the card before sharing it through the system share sheet.
+
+## 🏆 Tournament Mode
+
+Turn your results into a **knockout bracket** and let the films face off until only one is left. Start it from the 🏆 button (with a badge showing how many results are available) next to the search bar.
+
+- **Choose the bracket size** → 2, 4, 8, 16 or 32 films compete.
+- **Pick every winner** → each match shows two posters; tap the one you want to advance.
+- **Follow the rounds** → a summary after each round shows who's still in, from the first round to the final.
+- **Crown a champion** → when the final match is decided, the champion is celebrated — and going back shows it as the current pick on your main screen, with its poster ready to open on Letterboxd or share as an image.
+
+Works with any search mode: a single watchlist, a user list, or combined users in Intersection/Union mode. Tournament winners are saved to your history too.
 
 ## 🚀 Getting Started
 1. Clone the repository:
