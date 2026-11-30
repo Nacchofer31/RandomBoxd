@@ -30,6 +30,22 @@ jobs:
   build:
     uses: ./.github/workflows/build.yml
 
+  # Cheap source-level guard: every @Serializable enum needs a proguard -keep rule,
+  # otherwise R8 renames it and androidx.navigation's Class.forName(<serialName>)
+  # route-argument lookup crashes at runtime on a minified build (v1.7.0 regression).
+  # Level 1 only (no Gradle build, ~1s). Level 2 validates mapping.txt in publish.
+  proguard-guard:
+    name: Proguard Keep-Rules Guard
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+
+      - name: Shellcheck guard script
+        run: shellcheck scripts/verify-keep-rules.sh
+
+      - name: Verify proguard keep rules
+        run: scripts/verify-keep-rules.sh
+
   spotless:
     uses: ./.github/workflows/spotless.yml
     permissions:

@@ -37,6 +37,15 @@ jobs:
       - name: Start Android Release Build
         run: ./gradlew androidApp:bundleRelease
 
+      # Guard the artifact we are about to ship: every -keep class rule must appear as an
+      # identity line (<FQCN> -> <FQCN>:) in the release mapping. A rename here means R8
+      # defeated the rule and route-argument enums would crash on Class.forName(serialName).
+      - name: Shellcheck keep-rules guard
+        run: shellcheck scripts/verify-keep-rules.sh
+
+      - name: Verify R8 keep rules against release mapping
+        run: scripts/verify-keep-rules.sh
+
       - name: Upload Release Build to Artifacts
         uses: actions/upload-artifact@v4
         with:
